@@ -1,123 +1,72 @@
-<!DOCTYPE html>
-<html lang="ka">
+<!doctype html>
+<html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#080808">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="ROUNDZERO">
-<link rel="manifest" href="manifest.json">
-<title>ROUNDZERO | Boxing Timer</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover" />
+<meta name="theme-color" content="#080b15" />
+<title>ECHO: 60 SECONDS — Prototype</title>
 <style>
-:root{color-scheme:dark;--red:#f02b3d;--red2:#8f1020;--panel:#151114;--muted:#989198}
-*{box-sizing:border-box} body{margin:0;background:#070707;color:#fff;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
-main{max-width:520px;margin:auto;padding:calc(22px + env(safe-area-inset-top)) 18px calc(30px + env(safe-area-inset-bottom))}
-header{text-align:center;margin:10px 0 25px} .brand{font-weight:950;font-size:32px;letter-spacing:4px;color:var(--red)} .sub{font-size:10px;letter-spacing:4px;color:var(--muted);margin-top:5px}
-.panel{background:linear-gradient(145deg,#1b1418,#100e10);border:1px solid #54202a;border-radius:23px;padding:22px;box-shadow:0 12px 40px #0008}
-.status{text-align:center;color:var(--red);font-size:13px;letter-spacing:5px;font-weight:800}
-.clock{text-align:center;font-size:clamp(66px,19vw,92px);font-weight:900;letter-spacing:-4px;font-variant-numeric:tabular-nums;margin:8px 0}
-.round{text-align:center;color:#aaa;font-size:13px;letter-spacing:2px}
-.progress{height:5px;background:#35272b;border-radius:9px;overflow:hidden;margin-top:22px}.bar{height:100%;width:0;background:var(--red);transition:width .15s linear}
-.controls{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}
-button{border:0;border-radius:14px;padding:16px 12px;font-weight:850;letter-spacing:1px;font-size:14px;color:white;background:#30272c}
-button:active{transform:scale(.98)}button.primary{background:linear-gradient(135deg,#ff3448,#a90d20)}button:disabled{opacity:.45}
-.settings{margin-top:18px}.section-title{color:var(--red);font-size:12px;font-weight:900;letter-spacing:3px;margin:0 0 16px}
-.field{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #30252a}
-.field:last-child{border:0}.field label{font-size:14px;color:#ddd}.field input{width:104px;background:#090909;color:white;border:1px solid #57303a;border-radius:10px;padding:10px;text-align:center;font-size:16px}
-.note{color:#777;font-size:11px;text-align:center;line-height:1.5;margin:18px 4px}
-.install{display:none;width:100%;margin-top:12px;background:#242024}
-.toast{min-height:18px;text-align:center;color:#ff8791;font-size:12px;margin-top:8px}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#080b15;color:#eef3ff;font-family:system-ui,-apple-system,Segoe UI,sans-serif;touch-action:none}canvas{display:block}#hud{position:fixed;inset:0;pointer-events:none}.brand{position:absolute;top:calc(14px + env(safe-area-inset-top));left:16px;font-weight:900;letter-spacing:3px;font-size:14px;text-shadow:0 2px 10px #000}.brand span{display:block;color:#aab6d4;font-size:9px;letter-spacing:2px;font-weight:600;margin-top:3px}.timer{position:absolute;top:calc(14px + env(safe-area-inset-top));right:16px;text-align:right;font-weight:800;font-variant-numeric:tabular-nums;text-shadow:0 2px 10px #000}.timer small{display:block;font-size:9px;letter-spacing:2px;color:#aab6d4}.timer strong{font-size:22px}.objective{position:absolute;top:85px;left:16px;max-width:230px;color:#d5def5;font-size:11px;line-height:1.4;text-shadow:0 2px 8px #000}.objective b{display:block;color:#9ce9ff;font-size:9px;letter-spacing:2px;margin-bottom:4px}.crosshair{position:absolute;left:50%;top:50%;width:10px;height:10px;transform:translate(-50%,-50%);border:1px solid #ffffffaa;border-radius:50%;box-shadow:0 0 8px #9ce9ff66}.hint{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);font-size:10px;color:#dce4f6;background:#07101dbb;border:1px solid #ffffff22;border-radius:20px;padding:8px 13px;white-space:nowrap}.toast{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:12px;letter-spacing:1px;background:#080d1ddd;border:1px solid #9ce9ff66;padding:12px 16px;border-radius:12px;opacity:0;transition:opacity .3s;text-align:center;max-width:80vw}.toast.show{opacity:1}.mobile{display:none;pointer-events:auto}.joy{position:absolute;left:22px;bottom:35px;width:116px;height:116px;border-radius:50%;border:1px solid #ffffff55;background:#101a2b88;touch-action:none}.stick{position:absolute;left:37px;top:37px;width:42px;height:42px;border-radius:50%;background:#b8d7ff99;border:1px solid #e8f3ff99}.lookzone{position:absolute;right:0;bottom:0;width:55%;height:58%;pointer-events:auto}.interact{position:absolute;right:22px;bottom:52px;width:66px;height:66px;border-radius:50%;border:1px solid #b8edff99;background:#10243ccc;color:white;font-weight:800;font-size:10px;letter-spacing:1px;pointer-events:auto}.mobiletip{position:absolute;right:20px;bottom:126px;font-size:9px;color:#dce4f6aa;text-align:right}.startscreen{position:fixed;inset:0;z-index:5;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 35%,#1d3150,#080b15 68%);padding:24px;text-align:center}.startcard{max-width:430px}.startcard h1{font-size:clamp(32px,8vw,56px);letter-spacing:5px;margin:0;color:#d9f4ff;text-shadow:0 0 24px #65cfff55}.startcard p{font-size:13px;color:#b6c4df;line-height:1.6}.startcard button{pointer-events:auto;border:1px solid #8de6ff88;background:#10283c;color:#eafaff;padding:14px 28px;border-radius:999px;font-weight:800;letter-spacing:2px;margin-top:12px}.startcard .sub{font-size:10px;color:#8293b4;margin-top:16px}
+@media (pointer:coarse){.mobile{display:block}.hint{bottom:12px;left:50%;font-size:9px}}
 </style>
 </head>
 <body>
-<main>
-<header><div class="brand">ROUNDZERO</div><div class="sub">BOXING ROUND TIMER</div></header>
-<section class="panel">
-  <div class="status" id="phase">READY</div>
-  <div class="clock" id="clock">03:00</div>
-  <div class="round" id="round">ROUND 1 / 12</div>
-  <div class="progress"><div class="bar" id="bar"></div></div>
-</section>
-<div class="controls">
-  <button class="primary" id="start">▶ START</button>
-  <button id="reset">↻ RESET</button>
+<div id="hud">
+ <div class="brand">ECHO <span>60 SECONDS · PROTOTYPE 0.1</span></div>
+ <div class="timer"><small>REALITY CYCLE</small><strong id="clock">60</strong></div>
+ <div class="objective"><b>UNKNOWN PLACE</b>Find the silent structure. Something here remembers you.</div>
+ <div class="crosshair"></div>
+ <div class="hint" id="hint">WASD to move · Mouse to look · E to interact</div>
+ <div class="toast" id="toast"></div>
+ <div class="mobile lookzone" id="lookzone"></div>
+ <div class="mobile joy" id="joy"><div class="stick" id="stick"></div></div>
+ <div class="mobiletip mobile">DRAG RIGHT SIDE TO LOOK</div>
+ <button class="mobile interact" id="interact">TOUCH</button>
 </div>
-<section class="panel settings">
-  <div class="section-title">CUSTOM SETTINGS</div>
-  <div class="field"><label for="rounds">Rounds</label><input id="rounds" type="number" min="1" max="20" value="12"></div>
-  <div class="field"><label for="roundMin">Round minutes</label><input id="roundMin" type="number" min="0" max="10" value="3"></div>
-  <div class="field"><label for="roundSec">Round seconds</label><input id="roundSec" type="number" min="0" max="59" value="0"></div>
-  <div class="field"><label for="restMin">Rest minutes</label><input id="restMin" type="number" min="0" max="5" value="1"></div>
-  <div class="field"><label for="restSec">Rest seconds</label><input id="restSec" type="number" min="0" max="59" value="0"></div>
-  <div class="field"><label for="sound">Voice announcements</label><input id="sound" type="checkbox" checked style="width:24px;height:24px;accent-color:#f02b3d"></div>
-  <button id="apply" style="width:100%;margin-top:15px">APPLY SETTINGS</button>
-  <button id="install" class="install">ADD TO HOME SCREEN</button>
-  <div class="toast" id="message" aria-live="polite"></div>
-</section>
-<p class="note">Keep this page open while timing a session. On iPhone, use Safari → Share → Add to Home Screen for an app-like shortcut. Background timing and alerts can be limited by iOS.</p>
-</main>
-<script>
-(() => {
- const $ = id => document.getElementById(id);
- let cfg={rounds:12,roundSeconds:180,restSeconds:60};
- let phase='READY', round=1, remaining=180, running=false, deadline=0, ticker=null;
- const clamp=(v,min,max)=>Math.min(max,Math.max(min,Number.isFinite(v)?v:min));
- const fmt=s=>{s=Math.max(0,Math.ceil(s));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
- function say(msg){if($('sound').checked && 'speechSynthesis' in window){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(msg);u.lang='en-US';u.rate=.9;speechSynthesis.speak(u)}}
- function beep(freq=880){try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;const c=new C(),o=c.createOscillator(),g=c.createGain();o.frequency.value=freq;o.connect(g);g.connect(c.destination);g.gain.setValueAtTime(.0001,c.currentTime);g.gain.exponentialRampToValueAtTime(.18,c.currentTime+.02);g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+.35);o.start();o.stop(c.currentTime+.36);o.onended=()=>c.close()}catch(e){}}
- function render(){
-  $('phase').textContent=phase;$('clock').textContent=fmt(remaining);
-  $('round').textContent=phase==='FINISHED'?'SESSION COMPLETE':`ROUND ${round} / ${cfg.rounds}`;
-  const total=phase==='REST'?cfg.restSeconds:cfg.roundSeconds;
-  $('bar').style.width=(total>0?Math.max(0,Math.min(100,(1-remaining/total)*100)):0)+'%';
-  $('start').textContent=running?'Ⅱ PAUSE':(phase==='READY'?'▶ START':'▶ RESUME');
-  $('rounds').disabled=$('roundMin').disabled=$('roundSec').disabled=$('restMin').disabled=$('restSec').disabled=running;
+<div class="startscreen" id="startscreen"><div class="startcard"><h1>ECHO</h1><p>You wake in a place that has no name.<br>Every 60 seconds, reality shifts.<br>Your first task: find the silent structure.</p><button id="enter">ENTER THE WORLD</button><div class="sub">HEADPHONES RECOMMENDED · EXPERIMENTAL BUILD</div></div></div>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x080d1b);scene.fog=new THREE.FogExp2(0x111b2d,.012);
+const camera=new THREE.PerspectiveCamera(75,innerWidth/innerHeight,.1,500);camera.position.set(0,1.7,12);
+const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,1.8));renderer.setSize(innerWidth,innerHeight);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;document.body.appendChild(renderer.domElement);
+scene.add(new THREE.HemisphereLight(0x9bbcff,0x15101d,1.7));const moon=new THREE.DirectionalLight(0xc4dcff,2.2);moon.position.set(-30,50,20);scene.add(moon);
+const mat=(color,roughness=.85,metalness=0)=>new THREE.MeshStandardMaterial({color,roughness,metalness});
+const groundMat=mat(0x202a35),rockMat=mat(0x252d3c),darkMat=mat(0x111a2a),glowMat=new THREE.MeshStandardMaterial({color:0x75dcff,emissive:0x167fa8,emissiveIntensity:2.2,roughness:.3});
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(220,220),groundMat);ground.rotation.x=-Math.PI/2;ground.position.y=-.08;scene.add(ground);
+// strange ground rings
+for(let i=0;i<8;i++){const ring=new THREE.Mesh(new THREE.TorusGeometry(4+i*2,.025,6,100),new THREE.MeshBasicMaterial({color:0x50718b,transparent:true,opacity:.18}));ring.rotation.x=Math.PI/2;ring.position.set(-18,.01+i*.001,-20);scene.add(ring)}
+// floating monoliths
+const monoliths=[];for(let i=0;i<13;i++){const h=5+Math.random()*13,w=1.2+Math.random()*2;const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,w),mat(i%2?0x303a4d:0x202b40,.5,.25));m.position.set((Math.random()-.5)*95, h/2+Math.random()*8,-15-Math.random()*100);m.rotation.y=Math.random()*.8;scene.add(m);monoliths.push(m)}
+// floating islands
+const islands=[];for(let i=0;i<7;i++){const g=new THREE.Group();const r=4+Math.random()*5;const top=new THREE.Mesh(new THREE.CylinderGeometry(r*.8,r,2.8,7),mat(0x394454));top.position.y=0;g.add(top);const cap=new THREE.Mesh(new THREE.CylinderGeometry(r*.82,r*.82,.35,7),mat(0x64705e));cap.position.y=1.45;g.add(cap);g.position.set((Math.random()-.5)*75,12+Math.random()*25,-25-Math.random()*95);scene.add(g);islands.push(g)}
+// alien trees
+function tree(x,z,s=1){const group=new THREE.Group();const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.16*s,.28*s,2.5*s,6),mat(0x4c4852));trunk.position.y=1.25*s;group.add(trunk);for(let j=0;j<3;j++){const leaf=new THREE.Mesh(new THREE.IcosahedronGeometry((1.1-j*.18)*s,1),mat(j===1?0x526d72:0x344d59));leaf.position.set((j-1)*.25*s,(2.4+j*.7)*s,0);group.add(leaf)}group.position.set(x,0,z);scene.add(group)}
+for(let i=0;i<34;i++)tree((Math.random()-.5)*90,-10-Math.random()*95,.65+Math.random()*.8);
+// distant impossible arch
+const arch=new THREE.Group();const pillarMat=mat(0x39485b,.35,.5);for(const x of [-4,4]){const p=new THREE.Mesh(new THREE.BoxGeometry(1.1,12,1.1),pillarMat);p.position.set(x,6,0);arch.add(p)}const lintel=new THREE.Mesh(new THREE.BoxGeometry(9,1.2,1.2),pillarMat);lintel.position.y=12;arch.add(lintel);const orb=new THREE.Mesh(new THREE.SphereGeometry(1.1,24,24),glowMat);orb.position.set(0,6,0);arch.add(orb);arch.position.set(0,0,-38);scene.add(arch);
+// NPC silhouette at the edge of a clearing
+const npc=new THREE.Group();const body=new THREE.Mesh(new THREE.CapsuleGeometry(.38,.95,4,8),mat(0x0b1019));body.position.y=1.1;npc.add(body);const head=new THREE.Mesh(new THREE.SphereGeometry(.3,12,12),mat(0x141d2b));head.position.y=1.95;npc.add(head);const eyes=new THREE.Mesh(new THREE.BoxGeometry(.28,.045,.04),glowMat);eyes.position.set(0,1.98,.28);npc.add(eyes);npc.position.set(8,0,-25);scene.add(npc);
+// crystal clues
+const crystals=[];for(let i=0;i<6;i++){const c=new THREE.Mesh(new THREE.OctahedronGeometry(.55),glowMat);c.position.set((Math.random()-.5)*55,.8,-12-Math.random()*70);scene.add(c);crystals.push(c)}
+// stars
+const starGeo=new THREE.BufferGeometry(),starPos=[];for(let i=0;i<900;i++)starPos.push((Math.random()-.5)*250,25+Math.random()*100,-Math.random()*180);starGeo.setAttribute('position',new THREE.Float32BufferAttribute(starPos,3));scene.add(new THREE.Points(starGeo,new THREE.PointsMaterial({color:0xb9d9ff,size:.28,transparent:true,opacity:.8})));
+const keys={};let yaw=0,pitch=0,started=false,cycle=60,cycleNo=1,interacted=false,moveX=0,moveY=0;const velocity=new THREE.Vector3();const clockEl=document.getElementById('clock'),toastEl=document.getElementById('toast');
+function toast(t){toastEl.textContent=t;toastEl.classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>toastEl.classList.remove('show'),2600)}
+function look(dx,dy){yaw-=dx*.0025;pitch-=dy*.0025;pitch=Math.max(-1.35,Math.min(1.35,pitch));camera.rotation.set(pitch,yaw,0,'YXZ')}
+const isTouch=matchMedia('(pointer:coarse)').matches;
+let pointerLocked=false;
+renderer.domElement.addEventListener('click',()=>{if(started&&!isTouch&&document.pointerLockElement!==renderer.domElement)renderer.domElement.requestPointerLock?.()});document.addEventListener('pointerlockchange',()=>pointerLocked=document.pointerLockElement===renderer.domElement);document.addEventListener('mousemove',e=>{if(pointerLocked)look(e.movementX,e.movementY)});
+document.addEventListener('keydown',e=>{keys[e.code]=true;if(e.code==='KeyE'||e.code==='Space')interact()});document.addEventListener('keyup',e=>keys[e.code]=false);
+const lookzone=document.getElementById('lookzone');let lastTouch=null;lookzone.addEventListener('pointerdown',e=>{lastTouch={x:e.clientX,y:e.clientY};lookzone.setPointerCapture(e.pointerId)});lookzone.addEventListener('pointermove',e=>{if(!lastTouch)return;look(e.clientX-lastTouch.x,e.clientY-lastTouch.y);lastTouch={x:e.clientX,y:e.clientY}});lookzone.addEventListener('pointerup',()=>lastTouch=null);lookzone.addEventListener('pointercancel',()=>lastTouch=null);
+const joy=document.getElementById('joy'),stick=document.getElementById('stick');let joyId=null;joy.addEventListener('pointerdown',e=>{joyId=e.pointerId;joy.setPointerCapture(joyId);joyMove(e)});joy.addEventListener('pointermove',e=>{if(e.pointerId===joyId)joyMove(e)});function joyMove(e){const r=joy.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;let dx=e.clientX-cx,dy=e.clientY-cy;const len=Math.hypot(dx,dy),max=37;if(len>max){dx=dx/len*max;dy=dy/len*max}stick.style.transform=`translate(${dx}px,${dy}px)`;moveX=dx/max;moveY=dy/max}function joyEnd(){joyId=null;moveX=moveY=0;stick.style.transform='translate(0,0)'}joy.addEventListener('pointerup',joyEnd);joy.addEventListener('pointercancel',joyEnd);
+function interact(){if(!started)return;const d=camera.position.distanceTo(arch.position.clone().add(new THREE.Vector3(0,6,0)));const nd=camera.position.distanceTo(npc.position.clone().add(new THREE.Vector3(0,1,0)));if(d<11){interacted=true;toast('THE STRUCTURE HUMS: “YOU HAVE BEEN HERE BEFORE.”');orb.material.emissiveIntensity=4;return}if(nd<5){toast('THE STRANGER: “DON’T TRUST THE NEXT MORNING.”');return}const nearest=crystals.find(c=>camera.position.distanceTo(c.position)<3);if(nearest){scene.remove(nearest);crystals.splice(crystals.indexOf(nearest),1);toast('MEMORY FRAGMENT FOUND · '+(6-crystals.length)+'/6');return}toast('Nothing close enough to interact with.')}
+document.getElementById('interact').addEventListener('click',interact);document.getElementById('enter').addEventListener('click',()=>{started=true;document.getElementById('startscreen').style.display='none';if(!isTouch)renderer.domElement.requestPointerLock?.();toast('Find the silent structure. Look for the blue light.')});
+let previous=performance.now();function animate(now){requestAnimationFrame(animate);const dt=Math.min((now-previous)/1000,.05);previous=now;if(started){cycle-=dt;if(cycle<=0){cycle=60;cycleNo++;scene.fog.color.set(cycleNo%2?0x111b2d:0x291b30);scene.background.set(cycleNo%2?0x080d1b:0x170d1c);monoliths.forEach((m,i)=>{m.position.y+=i%2?1.1:-.8});islands.forEach((g,i)=>g.position.x+=(i%2?1:-1)*1.1);npc.position.x=cycleNo%2?8:-8;toast('REALITY SHIFT '+cycleNo+' · THE WORLD REMEMBERS');}clockEl.textContent=String(Math.ceil(cycle)).padStart(2,'0');
+ const forward=(keys.KeyW||keys.ArrowUp?1:0)+(keys.KeyS||keys.ArrowDown?-1:0)-moveY;const side=(keys.KeyD||keys.ArrowRight?1:0)+(keys.KeyA||keys.ArrowLeft?-1:0)+moveX;const dir=new THREE.Vector3(side,0,forward);if(dir.lengthSq()>1)dir.normalize();const speed=(keys.ShiftLeft?9:5.2);const fwd=new THREE.Vector3(-Math.sin(yaw),0,-Math.cos(yaw));const right=new THREE.Vector3(Math.cos(yaw),0,-Math.sin(yaw));camera.position.addScaledVector(fwd,dir.z*speed*dt);camera.position.addScaledVector(right,dir.x*speed*dt);camera.position.y=1.7+Math.sin(now*.003)*.025;
+ npc.rotation.y=Math.atan2(camera.position.x-npc.position.x,camera.position.z-npc.position.z);orb.rotation.y+=dt*.45;orb.rotation.x+=dt*.2;crystals.forEach((c,i)=>{c.rotation.y+=dt*.5;c.position.y=.8+Math.sin(now*.002+i)*.18});islands.forEach((g,i)=>g.position.y+=Math.sin(now*.0004+i)*.0015);
  }
- function stopTicker(){if(ticker){clearInterval(ticker);ticker=null}}
- function pause(){if(!running)return;remaining=Math.max(0,(deadline-Date.now())/1000);running=false;stopTicker();render()}
- function reset(){pause();phase='READY';round=1;remaining=cfg.roundSeconds;render();$('message').textContent='Timer reset'}
- function finish(){running=false;stopTicker();phase='FINISHED';remaining=0;beep(660);say('Training complete');render()}
- function advance(){
-  if(phase==='ROUND'){
-   beep(520);
-   if(round>=cfg.rounds){finish();return}
-   phase='REST';remaining=cfg.restSeconds;say('Rest');
-  }else{
-   round++;phase='ROUND';remaining=cfg.roundSeconds;beep(980);say(`Round ${round}. Fight`);
-  }
-  deadline=Date.now()+remaining*1000;render();
- }
- function tick(){
-  if(!running)return;
-  remaining=Math.max(0,(deadline-Date.now())/1000);
-  if(remaining<=0){advance();if(phase==='FINISHED')return}
-  render();
- }
- function start(){
-  if(running){pause();return}
-  if(phase==='FINISHED'){reset()}
-  if(phase==='READY'){phase='ROUND';round=1;remaining=cfg.roundSeconds;say('Round one. Fight');beep(980)}
-  if(remaining<=0){advance();if(phase==='FINISHED')return}
-  running=true;deadline=Date.now()+remaining*1000;stopTicker();ticker=setInterval(tick,100);render();
- }
- function apply(){
-  const r=clamp(parseInt($('rounds').value,10),1,20);
-  const rm=clamp(parseInt($('roundMin').value,10)||0,0,10), rs=clamp(parseInt($('roundSec').value,10)||0,0,59);
-  const bm=clamp(parseInt($('restMin').value,10)||0,0,5), bs=clamp(parseInt($('restSec').value,10)||0,0,59);
-  cfg={rounds:r,roundSeconds:rm*60+rs,restSeconds:bm*60+bs};
-  if(cfg.roundSeconds<1){$('message').textContent='Round must be at least 1 second';return}
-  if(cfg.restSeconds<1){$('message').textContent='Rest must be at least 1 second';return}
-  reset();$('message').textContent='Settings applied';render();
- }
- $('start').addEventListener('click',start);$('reset').addEventListener('click',reset);$('apply').addEventListener('click',apply);
- document.addEventListener('visibilitychange',()=>{if(running){tick()}});
- render();
- if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
- let deferredPrompt=null;
- window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;$('install').style.display='block'});
- $('install').addEventListener('click',async()=>{if(deferredPrompt){deferredPrompt.prompt();deferredPrompt=null}else $('message').textContent='On iPhone: Safari Share → Add to Home Screen'});
-})();
+ renderer.render(scene,camera)}requestAnimationFrame(animate);
+addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.8))});
 </script>
 </body>
 </html>
